@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ถึงอุ้ม 💗</title>
+  <style>
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-family:Arial, sans-serif;
+      background:linear-gradient(135deg,#ffd6e7,#fff1f7);
+      color:#5b2d42;
+      text-align:center;
+      padding:24px;
+    }
+    .card{
+      max-width:680px;
+      width:100%;
+      background:#fff;
+      border-radius:24px;
+      padding:34px 26px;
+      box-shadow:0 12px 40px rgba(0,0,0,.08);
+    }
+    .badge{
+      display:inline-block;
+      background:#ffe4ee;
+      color:#ff4f8b;
+      padding:8px 14px;
+      border-radius:999px;
+      font-weight:bold;
+      margin-bottom:18px;
+    }
+    .message{
+      white-space:pre-line;
+      font-size:1.5rem;
+      line-height:1.9;
+      font-weight:bold;
+      min-height:180px;
+    }
+    .cursor{
+      display:inline-block;
+      animation:blink 1s step-end infinite;
+      color:#ff4f8b;
+    }
+    .back{
+      display:inline-block;
+      margin-top:22px;
+      text-decoration:none;
+      color:#ff5c93;
+      font-weight:bold;
+    }
+    @keyframes blink{50%{opacity:0}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">ข้อความถึงอุ้ม 💗</div>
+    <div id="message" class="message"></div>
+    <a class="back" href="index.html">ย้อนกลับ</a>
+  </div>
+
+  <script>
+    const fullText = `ถ้าอุ้มทำหน้าบึ้ง
+คนที่ให้คงเสียใจแย่เลย 🥺
+เพราะตั้งใจทำมาให้จริง ๆ นะ 💗`;
+
+    const el = document.getElementById('message');
+    let i = 0;
+
+    function typeText(){
+      if(i < fullText.length){
+        el.innerHTML = fullText.slice(0, i + 1).replace(/\n/g, '<br>') + '<span class="cursor">|</span>';
+        i++;
+        setTimeout(typeText, 60);
+      }else{
+        el.innerHTML = fullText.replace(/\n/g, '<br>');
+      }
+    }
+
+    typeText();
+  </script>
+</body>
+</html>
